@@ -100,3 +100,26 @@ async function getWeatherInfo() {
 //         }
     //getDogImage();
     //getWeatherInfo();
+
+
+async function getExchangeRate() {
+    const api = "https://api.frankfurter.app/latest";
+
+    const amount = document.getElementById('amount').value;
+    const from = document.getElementById('fromCurrency').value;
+    const to = document.getElementById('toCurrency').value;
+    const results = document.getElementById('currency-output');
+
+    try {
+        const response = await fetch (`${api}?amount=${amount}&from=${from}&to=${to}`);
+        const data = await response.json();
+        const rate = data.rates[to];
+        const converted = amount * rate;
+        results.innerText = `${amount} ${from} = ${converted.toFixed(2)} ${to}`;
+    } catch (error) {
+        console.error('Error:', error);
+        results.innerText = 'Error fetching data'
+    }
+        
+}
+

@@ -29,8 +29,18 @@
             </section>
             <section class="grid-item" id="currency-exchange-api">
                 <h2>Change Exchange</h2>
-                <button onclick="getExchangeRate()">Convert Currency</button>
                 <div class="output" id="currency-output"></div>
+                <input type="text" id="amount" value="1">
+                <select id="fromCurrency">
+                    <option value="USD" selected>USD</option>
+                    <option value="EUR" selected>EUR</option>
+                </select>
+                <select id="toCurrency">
+                    <option value="USD" selected>USD</option>
+                    <option value="EUR" selected>EUR</option>
+                </select>
+                <button onclick="getExchangeRate()">Convert Currency</button>
+                
             </section>
             <section class="grid-item" id="trending-movies-api">
                 <h2>Top Flicks</h2>
