@@ -21,7 +21,7 @@ async function getCatImage() {
     const response = await fetch ('https://api.thecatapi.com/v1/images/search');
     const data = await response.json();
     const catApi = document.getElementById('cat-output');
-    if (catApi) catApi.innterHTML = "";
+    if (catApi) catApi.innerHTML = "";
     const img = document.createElement('img');
     img.src = data[0].url;
     catApi.appendChild(img);
@@ -272,15 +272,17 @@ async function getStockInfo() {
 }
 
 async function getRandomJoke() {
-    const response = await fetch(`https://v2.jokeapi.dev/joke/Any?safe-mode`);
+    const response = await fetch("https://v2.jokeapi.dev/joke/Any?safe-mode");
     const data = await response.json();
     const jokeApi = document.getElementById("joke-output");
 
-    if (jokeApi) jokeApi.innerHTML = "";
-    if(data.type === "single") {
+    if (jokeApi) {
+   jokeApi.innerHTML = "";
+    if (data.type === "single") {
         jokeApi.innerHTML = `<p>${data.joke}</p>`;
     } else if (data.type === "twopart") {
         jokeApi.innerHTML = `<p>${data.setup}</p><p>${data.delivery}</p>`;
     }
     console.log('Random joke: ', data.joke);
+ } 
 }
