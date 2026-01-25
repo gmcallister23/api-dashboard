@@ -17,6 +17,17 @@ async function getDogImage() {
     console.log('Dog Image URL:', data.message);
 }
 
+async function getCatImage() {
+    const response = await fetch ('https://api.thecatapi.com/v1/images/search');
+    const data = await response.json();
+    const catApi = document.getElementById('cat-output');
+    if (catApi) catApi.innterHTML = "";
+    const img = document.createElement('img');
+    img.src = data[0].url;
+    catApi.appendChild(img);
+    console.log('Cat Imgae URL: ', data[0].url);
+}
+
 //Weather API
 
 async function getWeatherInfo() {
@@ -123,3 +134,153 @@ async function getExchangeRate() {
         
 }
 
+async function getTrendingMovies(){
+    const trendingMovies = document.getElementById('movies-output');
+
+const options = {
+  method: 'GET',
+  headers: {
+    accept: 'application/json',
+    Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIzMjc1ZDc5N2RmODM4NGJkMjRlNTFhOTdkNmQ3ZWEzZiIsIm5iZiI6MTc2NTU0Nzc4MC4wODgsInN1YiI6IjY5M2MxZjA0NGYzN2E2NzYwYTBjMTg3NiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.4fBOBPEkuvX5uKBj3CipKp45hhEptMUi1t-BW3ZMLFE'
+  }
+};
+
+
+    try {
+        const response = await fetch('https://api.themoviedb.org/3/movie/popular?language=en-US&page=1', options)
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        const trendingMovies = data.results.slice(0, 5);
+        console.log("Trending movies data:", trendingMovies);
+
+        displayMovies(trendingMovies);
+
+    } catch (error) {
+        console.error('Error:', error);
+        trendingMovies.innerText = 'Error fetching data.'
+    }
+        function displayMovies(movies) {
+             const trendingMovies = document.getElementById('movies-output')
+            if (!trendingMovies) {
+                console.error("HTML element with id 'movies-output' not found!");
+                return;
+                }
+            let html = '';   
+            movies.forEach(movie => {   
+             html += 
+            `<h2>${movie.title}<h2><p>ReleaseDate: ${movie.release_date}</p>`
+            })
+            trendingMovies.innerHTML = html;
+        }
+}
+
+async function getRandomGitHubUser() {
+    const userDetails = document.getElementById('github-user-output');
+    const maxPages = 100;
+    const randomPage = Math.floor(Math.random() * maxPages) + 1;
+
+    const apiUrl = new URL(`https://api.github.com/search/users`);
+
+    apiUrl.searchParams.append('q', 'repos > 0');
+    apiUrl.searchParams.append('per_page', '1');
+    apiUrl.searchParams.append('page', randomPage);
+
+    
+
+    try {
+        //const response = await fetch(apiUrl);
+
+        let response = await fetch(apiUrl, {
+        headers: {
+            'Accept': 'application/vnd.github+json'
+            }
+        })
+
+        if (!response.ok) {
+            console.error(`GitHub API error: ${response.status} - ${response.status}`);
+            return null;
+        }
+        const data = await response.json();
+
+        if (data.items && data.items.length > 0) {
+            const user = data.items[0];
+
+            const userResponse = await fetch(`https://api.github.com/users/${user.login}`);
+            const fullUser = userResponse.ok ? await userResponse.json() : user;
+            displayUser(fullUser);
+
+        } else {
+            console.log('No user found, try again ');
+            userDetails.innerHTML = "<p>No user found, try again</p>";
+            return null
+        }
+    } catch (error) {
+        console.error('Error fetching GitHub user:', error);
+        return null;
+    }
+    function displayUser(user) {
+        const userDetails = document.getElementById('github-user-output');
+        userDetails.innerHTML = `
+        <h2>${user.login}</h2>
+        <p><strong>User Name</strong>${user.login}<p>
+        <p><strong>Repos</strong>${user.public_repos}<p>
+        <p><strong>Followers</strong>${user.followers}<p>
+        <p><strong>Following</strong>${user.following}<p>
+        <img src="${user.avatar_url}">
+        `
+
+    }
+} 
+
+async function getStockInfo() {
+    const stockApiKey = 'YlejLXdF8AjXDQ13Tz2EYwk1yanjoUeK';
+    const url = `https://financialmodelingprep.com/stable/biggest-gainers?apikey=${stockApiKey}`;
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! staute: ${response.status}`);
+        }
+        const data = await response.json();
+
+        const topStocks = data.slice(0, 5);
+
+        console.log('Top 5 stocks: ', topStocks);
+
+        topStocks.forEach((stock, index) => {
+            console.log(`${index + 1}.${stock.symbol} - ${stock.price}`);
+        });
+
+        const stockList = document.createElement('ul');
+        topStocks.forEach(stock => {
+            const stockItem = document.createElement('li');
+            stockItem.textContent = `${stock.symbol} - ${stock.price}`;
+            stockList.appendChild(stockItem);
+        });
+        const stockApi = document.getElementById("stock-output");
+        if (stockApi) stockApi.innerHTML = "";
+        stockApi.appendChild(stockList);
+
+        return topStocks;
+    } catch (error) {
+        console.error("Error fetching stock information, error");
+    }
+
+}
+
+async function getRandomJoke() {
+    const response = await fetch(`https://v2.jokeapi.dev/joke/Any?safe-mode`);
+    const data = await response.json();
+    const jokeApi = document.getElementById("joke-output");
+
+    if (jokeApi) jokeApi.innerHTML = "";
+    if(data.type === "single") {
+        jokeApi.innerHTML = `<p>${data.joke}</p>`;
+    } else if (data.type === "twopart") {
+        jokeApi.innerHTML = `<p>${data.setup}</p><p>${data.delivery}</p>`;
+    }
+    console.log('Random joke: ', data.joke);
+}
