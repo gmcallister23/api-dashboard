@@ -17,8 +17,9 @@
             </section>
             <section class="grid-item" id="cat-api">
                 <h2>Kitty Kat</h2>
-                <button onclick="getCatImage()">Get Cat Image</button>
                 <div class="output" id="cat-output"></div>
+                <button onclick="getCatImage()">Get Cat Image</button>
+                
             </section>
             <section class="grid-item" id="weather-api">
                 <h2>What's the weather?</h2>
@@ -29,16 +30,24 @@
             </section>
             <section class="grid-item" id="currency-exchange-api">
                 <h2>Change Exchange</h2>
-                <div class="output" id="currency-output"></div>
+                
                 <input type="text" id="amount" value="1">
+                <p>From:
                 <select id="fromCurrency">
+                     
                     <option value="USD" selected>USD</option>
                     <option value="EUR" selected>EUR</option>
                 </select>
+                </p>
+                <p>To: 
                 <select id="toCurrency">
+                    
                     <option value="USD" selected>USD</option>
                     <option value="EUR" selected>EUR</option>
+                    
                 </select>
+                </p>
+                <div class="output" id="currency-output"></div>
                 <button onclick="getExchangeRate()">Convert Currency</button>
                 
             </section>
@@ -54,13 +63,15 @@
             </section>
             <section class="grid-item" id="stock-info-api">
                 <h2>Top Tickers</h2>
+                 <div class="output" id="stock-output"></div>
                 <button onclick="getStockInfo()">Track Tickers</button>
-                <div class="output" id="stock-output"></div>
+               
             </section>
             <section class="grid-item" id="joke-api">
                 <h2>You gotta be joking!</h2>
-                <button onclick="getRandomJoke()">Jokes On You!</button>
                 <div class="output" id="joke-output"></div>
+                <button onclick="getRandomJoke()">Jokes On You!</button>
+                
             </section>
         </div>
 </body>

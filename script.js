@@ -99,18 +99,7 @@ async function getWeatherInfo() {
         dailyTemp.textContent= `Today's High: ${todayHigh} C, Low: ${todayLow} C`;
         weatherResults.appendChild(dailyTemp);
     }
-// function displayWeatherResult(city, country, temp) {
-//             const resultsContainer = document.getElementById('weatherResults');
-//             const weatherCard = document.createElement('div');
-//             weatherCard.classList.add('weather-card');
-//             weatherCard.innerHTML = `
-//                 <div class="city-name">${city}, ${country}</div>
-//                 <div>Current Temperature: ${temp}°F</div>
-//             `;
-//             resultsContainer.appendChild(weatherCard);
-//         }
-    //getDogImage();
-    //getWeatherInfo();
+
 
 
 async function getExchangeRate() {
@@ -170,7 +159,7 @@ const options = {
             let html = '';   
             movies.forEach(movie => {   
              html += 
-            `<h2>${movie.title}<h2><p>ReleaseDate: ${movie.release_date}</p>`
+            `<p><strong>Title:</strong> ${movie.title}<p><strong>Release Date:</strong> ${movie.release_date}</p>`
             })
             trendingMovies.innerHTML = html;
         }
@@ -224,10 +213,10 @@ async function getRandomGitHubUser() {
         const userDetails = document.getElementById('github-user-output');
         userDetails.innerHTML = `
         <h2>${user.login}</h2>
-        <p><strong>User Name</strong>${user.login}<p>
-        <p><strong>Repos</strong>${user.public_repos}<p>
-        <p><strong>Followers</strong>${user.followers}<p>
-        <p><strong>Following</strong>${user.following}<p>
+        <p><strong>User Name</strong>: ${user.login}<p>
+        <p><strong>Repos</strong>: ${user.public_repos}<p>
+        <p><strong>Followers</strong>: ${user.followers}<p>
+        <p><strong>Following</strong>: ${user.following}<p>
         <img src="${user.avatar_url}">
         `
 
